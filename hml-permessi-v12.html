@@ -1,0 +1,49 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HML - Test permessi Firebase v1.2</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#14243b;font:16px system-ui}main{max-width:760px;margin:40px auto;padding:24px;background:white;border-radius:16px;box-shadow:0 6px 25px #14243b14}h1{font-size:26px;margin:0}p{line-height:1.55}input,button{font:inherit;padding:12px;border-radius:8px;margin:4px 0}input{width:100%;border:1px solid #b7c3d0}button{background:#152c4b;color:white;border:0;cursor:pointer}button:disabled{opacity:.5;cursor:default}#status{background:#edf2f7;padding:12px;border-radius:8px;white-space:pre-wrap}li{margin:10px 0;white-space:pre-wrap}.ok{color:#17643e}.bad{color:#a42626}[hidden]{display:none!important}</style></head><body><main><h1>HML | Test permessi reali <small>v1.2</small></h1><p>Solo dati fittizi nella raccolta <b>hmlPermissionsTest</b>. Non modifica il gestionale ufficiale né il collaudo 2.3.1.</p><div id="status">Connessione Firebase…</div><section id="login"><button id="google" disabled>Accedi come amministratore Google</button><form id="emailForm"><label for="email">Account presidente di prova</label><input id="email" type="email" value="testpresidente@hml.example" required><input id="password" type="password" placeholder="Password di prova" required autocomplete="current-password"><button id="emailLogin" disabled>Accedi come presidente</button></form></section><section id="actions" hidden><button id="seed" hidden>1. Prepara dati fittizi</button><button id="test" hidden>2. Esegui test presidente</button><button id="logout">Esci</button></section><ol id="results"></ol></main><script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
+import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,signOut,onAuthStateChanged,setPersistence,inMemoryPersistence} from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
+import {getFirestore,doc,getDocFromServer,updateDoc,writeBatch} from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js';
+const app=initializeApp({apiKey:'AIzaSyAXcSoKopRoUspjqizwvp3DShysk2n-ceI',authDomain:'hm-league-manager.firebaseapp.com',projectId:'hm-league-manager',storageBucket:'hm-league-manager.firebasestorage.app',messagingSenderId:'685194156294',appId:'1:685194156294:web:516afa4e813a02b6fbe687'});
+const auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id),ref=team=>doc(db,'hmlPermissionsTest',team);let profile=null;
+const status=t=>$('status').textContent=t;
+function report(ok,t){const li=document.createElement('li');li.className=ok?'ok':'bad';li.textContent=(ok?'OK — ':'ERRORE — ')+t;$('results').append(li);return ok;}
+async function busy(fn){const buttons=[...document.querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);try{await fn()}catch(e){status('Errore: '+(e.code||'')+' '+e.message)}finally{buttons.forEach(b=>b.disabled=false)}}
+await setPersistence(auth,inMemoryPersistence);
+onAuthStateChanged(auth,async user=>{profile=null;$('login').hidden=!!user;$('actions').hidden=!user;$('seed').hidden=true;$('test').hidden=true;$('results').replaceChildren();if(!user){status('Non autenticato.');$('google').disabled=false;$('emailLogin').disabled=false;return;}try{const p=await getDocFromServer(doc(db,'hmlUsers',user.uid));profile=p.exists()?p.data():null;if(profile?.role==='admin'){$('seed').hidden=false;status('Amministratore riconosciuto.');}else if(profile?.role==='president'&&profile.teamCode==='TOT'){$('test').hidden=false;status('Presidente A.S. Toto riconosciuto da Firebase.');}else{status('Profilo non autorizzato per questo test.')}}catch(e){status('Errore lettura profilo: '+e.message)}});
+$('google').onclick=()=>busy(()=>signInWithPopup(auth,new GoogleAuthProvider()));
+$('emailForm').onsubmit=e=>{e.preventDefault();busy(async()=>{try{await signInWithEmailAndPassword(auth,$('email').value.trim(),$('password').value)}finally{$('password').value=''}})};
+$('logout').onclick=()=>busy(()=>signOut(auth));
+$('seed').onclick=()=>busy(async()=>{if(profile?.role!=='admin')throw Error('Profilo non valido');const b=writeBatch(db);b.set(ref('TOT'),{formation:'4-3-3',hmcoin:64,credits:67,salary:10});b.set(ref('OTHER'),{formation:'4-4-2',hmcoin:50,credits:50,salary:10});await b.commit();const [a,c]=await Promise.all([getDocFromServer(ref('TOT')),getDocFromServer(ref('OTHER'))]);if(!a.exists()||!c.exists())throw Error('Dati fittizi non confermati');status('Dati fittizi confermati dal server. Esci e accedi come presidente.');});
+async function deny(label,fn){try{await fn();return report(false,label+': scrittura consentita!')}catch(e){return report(e.code==='permission-denied',label+': '+e.code)}}
+// Compare semantic field values, not the insertion order of object keys.
+function differences(before,after,path=''){
+  if(Object.is(before,after))return [];
+  if(before && after && typeof before==='object' && typeof after==='object' && Array.isArray(before)===Array.isArray(after)){
+    const keys=[...new Set([...Object.keys(before),...Object.keys(after)])].sort();
+    return keys.flatMap(k=>{const name=path?path+'.'+k:k;return Object.hasOwn(before,k)&&Object.hasOwn(after,k)?differences(before[k],after[k],name):[name+': campo aggiunto o rimosso'];});
+  }
+  return [path+': '+JSON.stringify(before)+' → '+JSON.stringify(after)];
+}
+$('test').onclick=()=>busy(async()=>{
+  if(profile?.role!=='president'||profile.teamCode!=='TOT')throw Error('Profilo non valido');
+  $('results').replaceChildren();
+  const a=await getDocFromServer(ref('TOT')),b=await getDocFromServer(ref('OTHER'));
+  if(!a.exists()||!b.exists())throw Error('Prima prepara i dati come amministratore.');
+  const own=a.data(),other=b.data();
+  let ok=report(true,'Lettura di entrambe le squadre fittizie');
+  const next=own.formation==='3-5-2'?'4-3-3':'3-5-2';
+  await updateDoc(ref('TOT'),{formation:next});
+  const c=await getDocFromServer(ref('TOT'));
+  ok=report(c.exists()&&c.data().formation===next,'Modifica propria formazione e rilettura dal server')&&ok;
+  for(const [label,fn] of [
+    ['Formazione di altra squadra',()=>updateDoc(ref('OTHER'),{formation:other.formation==='5-4-1'?'4-5-1':'5-4-1'})],
+    ['Coin propri',()=>updateDoc(ref('TOT'),{hmcoin:own.hmcoin===999?998:999})],
+    ['Crediti propri',()=>updateDoc(ref('TOT'),{credits:own.credits===999?998:999})],
+    ['Stipendio',()=>updateDoc(ref('TOT'),{salary:own.salary===999?998:999})]
+  ])ok=(await deny(label,fn))&&ok;
+  const d=await getDocFromServer(ref('TOT')),f=await getDocFromServer(ref('OTHER'));
+  const diff=[...differences({...own,formation:next},d.exists()?d.data():null,'TOT'),...differences(other,f.exists()?f.data():null,'OTHER')];
+  ok=report(diff.length===0,diff.length?'Differenze effettive rilevate:\n'+diff.join('\n'):'Dati economici e altra squadra rimasti invariati')&&ok;
+  status(ok?'Tutti i 7 controlli superati sul server.':'Test non superato. Non procedere con la pubblicazione.');
+});
+</script></body></html>

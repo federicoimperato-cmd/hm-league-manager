@@ -10048,7 +10048,7 @@ window.h21Resume=()=>alert('Ripristino locale disattivato nel portale ufficiale.
 window.press23TestAccount=()=>false;
 $('press23account')?.closest('label')?.remove();
 $('hmlStageLogin').onclick=async()=>{try{const p=new GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});await signInWithPopup(auth,p);}catch(e){status(e.message,true);}};
-function hmlPresidentEmail(username){const u=String(username).trim().toLowerCase();if(!/^[a-z0-9][a-z0-9._-]{0,63}$/.test(u))throw Error('Inserisci uno username valido, senza indirizzo email.');return u+'@hml.example';}
+function hmlPresidentEmail(username){const u=String(username).trim().toLowerCase();const accounts={antonio:'toto',fabrizio:'diazepam',giuseppe:'josephino',antonino:'iardinese',salvatore:'floridia',danilo:'bvb',alessio:'skull'};if(!Object.prototype.hasOwnProperty.call(accounts,u))throw Error('Inserisci il tuo nome utente.');return accounts[u]+'@hml.example';}
 $('hmlV24EmailLogin').onclick=async()=>{const btn=$('hmlV24EmailLogin');if(btn.disabled)return;btn.disabled=true;try{const email=hmlPresidentEmail($('hmlV24Email').value);await signInWithEmailAndPassword(auth,email,$('hmlV24Password').value);$('hmlV24Password').value='';}catch(e){status(e.code?.startsWith('auth/')?'Accesso non riuscito. Controlla username e password.':e.message,true);}finally{btn.disabled=false;}};
 for(const id of ['hmlV24Email','hmlV24Password']) $(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('hmlV24EmailLogin').click();}});
 window.hmlV24Logout=async()=>{if(pending)return alert('Salvataggio in corso.');await signOut(auth);location.reload();};$('hmlV24Logout').onclick=window.hmlV24Logout;

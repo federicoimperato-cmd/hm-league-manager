@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob:; form-action 'none'; object-src 'none'; img-src data: blob: https:;"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; font-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https://www.gstatic.com https://apis.google.com; style-src 'unsafe-inline'; img-src data: blob: https:; connect-src https://*.googleapis.com https://*.firebaseio.com https://hm-league-manager.firebaseapp.com https://www.gstatic.com https://apis.google.com https://accounts.google.com; frame-src https://hm-league-manager.firebaseapp.com https://accounts.google.com https://apis.google.com; font-src data:; form-action 'none'; object-src 'none'; base-uri 'none'">
+
 <script>/* isolated in-memory storage: no access to live browser data */(()=>{const m=new Map();const st={getItem:k=>m.has(String(k))?m.get(String(k)):null,setItem:(k,v)=>m.set(String(k),String(v)),removeItem:k=>m.delete(String(k)),clear:()=>m.clear(),key:i=>Array.from(m.keys())[i]??null,get length(){return m.size}};Object.defineProperty(window,'hmlStageLocal',{value:st});st.setItem('hm_internal_user_v2',JSON.stringify({username:'Test locale',role:'admin',teams:['*']}));})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
@@ -82,7 +83,7 @@ button{cursor:pointer}
 </style>
 
 </head>
-<body><script>window.hmlStageLocal=(()=>{const m=new Map();return {get length(){return m.size},getItem:k=>m.has(String(k))?m.get(String(k)):null,setItem:(k,v)=>m.set(String(k),String(v)),removeItem:k=>m.delete(String(k)),key:i=>[...m.keys()][i]??null,clear:()=>m.clear()}})();</script><section id="hmlStageBar" style="background:#fff3c9;padding:12px 16px;border-bottom:2px solid #d5a12b;font:14px system-ui;position:relative;z-index:1000"><b>HML 2.3 · COLLAUDO ONLINE ISOLATO</b> — solo raccolta hmlTest, non il sito attivo.<div id="hmlStageStatus" role="status">Accedi con Google per iniziare.</div><button id="hmlStageReload" disabled type="button">Rileggi copia dal server</button><div id="hmlStageGate"><button id="hmlStageLogin" type="button">Accedi con Google (admin)</button></div></section><style>.app{display:none}</style>
+<body><script>window.hmlStageLocal=(()=>{const m=new Map();return {get length(){return m.size},getItem:k=>m.has(String(k))?m.get(String(k)):null,setItem:(k,v)=>m.set(String(k),String(v)),removeItem:k=>m.delete(String(k)),key:i=>[...m.keys()][i]??null,clear:()=>m.clear()}})();</script><section id="hmlStageBar" style="background:#fff3c9;padding:12px 16px;border-bottom:2px solid #d5a12b;font:14px system-ui;position:relative;z-index:1000"><b>HML 2.3 · COLLAUDO ONLINE ISOLATO</b> — solo raccolta hmlTest, non il sito attivo.<div id="hmlStageStatus" role="status">Caricamento collegamento Firebase…</div><button id="hmlStageReload" disabled type="button">Rileggi copia dal server</button><div id="hmlStageGate"><button id="hmlStageLogin" type="button" disabled>Accedi con Google (admin)</button></div></section><style>.app{display:none}</style>
 <div class="app">
   <header class="hero">
     <div class="between">
@@ -9947,6 +9948,12 @@ const importPrev=hm2ImportTest;window.hm2ImportTest=hm2ImportTest=async function
 mount();
 })();
 </script>
+<script>
+(()=>{const b=document.getElementById('hmlStageLogin'),st=document.getElementById('hmlStageStatus');
+setTimeout(()=>{if(!window.hmlStageReady){st.textContent='Firebase non caricato: ricarica la pagina con CTRL+F5. Se persiste, comunica questo messaggio.';st.style.color='#a82727';}},12000);
+window.addEventListener('securitypolicyviolation',e=>{if(!window.hmlStageReady && ['script-src','script-src-elem','connect-src','frame-src'].includes(e.effectiveDirective)){st.textContent='Connessione Firebase bloccata: '+e.effectiveDirective;st.style.color='#a82727';}});
+})();
+</script>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,setPersistence,inMemoryPersistence} from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
@@ -9968,7 +9975,8 @@ function enqueue(){if(!authorized||!loaded||!hm2Imported||conflict)return Promis
 const oldSave=saveAll;window.saveAll=saveAll=function(...args){if(!authorized||!loaded||!hm2Imported||conflict){status('Scrittura bloccata: copia non pronta o in conflitto.',true);return false;}const r=oldSave.apply(this,args);if(r!==false)enqueue();return r;};window.hml22WaitForSave=()=>queue;
 window.hmlStageSave=enqueue;
 const oldImport=hm2ImportTest;window.hm2ImportTest=hm2ImportTest=async function(input){if(!authorized||!loaded||pending||conflict){input.value='';return alert('Attendi il caricamento o ricarica dopo un conflitto.');}if(rev>0&&!confirm('Sostituire SOLO la copia di collaudo online con questo backup?')){input.value='';return;}const f=input.files?.[0];if(!f)return;try{const raw=JSON.parse(await f.text());hydrate(raw);await enqueue();}catch(e){status(e.message,true);}finally{input.value='';}};
-$('hmlStageLogin').onclick=async()=>{try{await setPersistence(auth,inMemoryPersistence);await signInWithPopup(auth,new GoogleAuthProvider());}catch(e){status(e.message,true);}};
+$('hmlStageLogin').onclick=async()=>{const b=$('hmlStageLogin');b.disabled=true;status('Apertura accesso Google…');try{const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});await signInWithPopup(auth,provider);}catch(e){status('Accesso Google non riuscito: '+(e.code||'')+' '+e.message,true);}finally{b.disabled=false;}};
+setPersistence(auth,inMemoryPersistence).then(()=>{window.hmlStageReady=true;$('hmlStageLogin').disabled=false;if(!authorized)status('Firebase pronto. Accedi con Google.');}).catch(e=>{window.hmlStageReady=true;status('Errore preparazione accesso: '+(e.code||'')+' '+e.message,true);});
 $('hmlStageReload').onclick=async()=>{if(!authorized||pending)return; if(!confirm('Rileggere la copia dal server? Le modifiche non confermate saranno sostituite.'))return;try{const raw=await readStage();if(raw)hydrate(raw);conflict=false;status(raw?'✓ Copia riletta dal server · revisione '+rev:'Nessuna copia online: importa il backup.');}catch(e){status(e.message,true);}};
 onAuthStateChanged(auth,async u=>{authorized=false;loaded=false;$('hmlStageGate').hidden=false;document.querySelector('.app').style.display='none';if(!u)return;try{if(u.uid!==UID)throw Error('Account non autorizzato');const p=await getDocFromServer(doc(db,'hmlUsers',u.uid));if(!p.exists()||p.data().role!=='admin')throw Error('Profilo amministratore non riconosciuto');const raw=await readStage();authorized=true;loaded=true;if(raw)hydrate(raw);$('hmlStageGate').hidden=true;document.querySelector('.app').style.display='block';$('hmlStageReload').disabled=false;status(raw?'✓ Copia riletta dal server · revisione '+rev:'Account amministratore riconosciuto. Importa una copia del backup JSON.');}catch(e){status(e.message,true);}});
 window.addEventListener('beforeunload',e=>{if(pending){e.preventDefault();e.returnValue='';}});

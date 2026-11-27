@@ -3733,18 +3733,8 @@ updateAuthBadge();
 showView("dashboard");
 
 // Avvio sincronizzazione online: il caricamento cloud è aperto a TUTTI (ospiti, presidenti, admin).
-function forceInitialCloudLoad(){
-  if(!HM_CLOUD_LOADING) loadCloudData();
-}
-setTimeout(forceInitialCloudLoad, 300);
-window.addEventListener("load", ()=>{ setTimeout(forceInitialCloudLoad, 1200); });
-window.addEventListener("focus", ()=>{
-  // Quando si chiude il selettore file dei loghi il browser torna in focus:
-  // NON deve ricaricare il cloud e NON deve ridisegnare la pagina.
-  if(hmIsFilePickerCoolingDown()) return;
-  if(HM_HAS_UNSAVED_CHANGES) return;
-  if(!HM_CLOUD_READY && !HM_CLOUD_LOADING) setTimeout(forceInitialCloudLoad, 300);
-});
+// Collaudo: caricamento iniziale gestito esclusivamente dal modulo Firebase isolato.
+function forceInitialCloudLoad(){ return false; }
 
 // Salvataggio di sicurezza: se ci sono modifiche non salvate, prova a salvarle ogni 30 secondi.
 // Autosave generale online disattivato: le modifiche admin restano locali
@@ -6697,7 +6687,7 @@ window.addEventListener("beforeunload", function(e){
       </div>
       <div class="grid grid2" style="margin-top:16px">
         <div class="card"><h3>⚽ Moduli formazione</h3><p class="muted">L'editor resta quello già funzionante. La pubblicazione moduli è separata dal salvataggio generale.</p><div class="row"><button class="btn primary" onclick="openModuleRolesEditor()">⚙️ Gestisci moduli</button><button class="btn green" onclick="hmPublishSharedModules(true)">☁️ Pubblica moduli</button><button class="btn" onclick="hmLoadSharedModules(true)">⬇️ Carica moduli online</button></div></div>
-        <div class="card"><h3>💾 Salvataggio generale</h3><p class="muted">Usa ESATTAMENTE la funzione Firebase della versione Primavera: qui non viene aggiunto alcun campo.</p><div class="row"><button class="btn green" onclick="saveCloudNow(true)">💾 Salva online</button><button class="btn" onclick="loadCloudData()">🔄 Ricarica dati online</button></div></div>
+        <div class="card"><h3>💾 Salvataggio generale</h3><p class="muted">Usa ESATTAMENTE la funzione Firebase della versione Primavera: qui non viene aggiunto alcun campo.</p><div class="row"><button class="btn green" onclick="saveCloudNow(true)">💾 Salva online</button><button class="btn" onclick="document.getElementById('hmlStageReload').click()">🔄 Ricarica dati online</button></div></div>
         <div class="card"><h3>📦 Sicurezza</h3><div class="row"><button class="btn green" onclick="downloadFullBackup()">📦 Backup</button><button class="btn yellow" onclick="triggerRestoreBackup()">♻️ Ripristina</button></div></div>
         <div class="card"><h3>🧪 Diagnostica</h3><p class="muted">Controlli solo lettura: ID duplicati, moduli mancanti e riferimenti formazione rotti.</p><button class="btn primary" onclick="hmAdminCheckSafe()">Avvia controllo</button></div>
       </div>
@@ -7150,7 +7140,7 @@ window.addEventListener("beforeunload", function(e){
       </div>
       <div class="grid grid4" style="margin-top:16px"><div class="stat"><div class="muted">Calciatori</div><div class="n">${(players||[]).length}</div></div><div class="stat"><div class="muted">Squadre</div><div class="n">${realTeams().length}</div></div><div class="stat"><div class="muted">Formazioni</div><div class="n">${Object.keys(savedFormations||{}).length}</div></div><div class="stat"><div class="muted">Modifiche</div><div style="font-size:18px;font-weight:900;margin-top:8px">${typeof HM_HAS_UNSAVED_CHANGES!=='undefined'&&HM_HAS_UNSAVED_CHANGES?'⚠️ Da pubblicare':'✅ Nessuna modifica locale'}</div></div></div>
 
-      <div class="card" style="margin-top:16px"><h3>⚡ Azioni rapide</h3><div class="row"><button class="btn green" onclick="saveCloudNow(true)">💾 Salva copia locale</button><button class="btn" onclick="loadCloudData()">🔄 Ricarica copia iniziale</button><button class="btn green" onclick="downloadFullBackup()">📦 Backup</button><button class="btn primary" onclick="hmAdminCheckV5()">🧪 Controlla problemi</button><button class="btn" onclick="hmAdminDownloadReport()">📄 Scarica report bug</button></div></div>
+      <div class="card" style="margin-top:16px"><h3>⚡ Azioni rapide</h3><div class="row"><button class="btn green" onclick="saveCloudNow(true)">💾 Salva copia locale</button><button class="btn" onclick="document.getElementById('hmlStageReload').click()">🔄 Ricarica copia iniziale</button><button class="btn green" onclick="downloadFullBackup()">📦 Backup</button><button class="btn primary" onclick="hmAdminCheckV5()">🧪 Controlla problemi</button><button class="btn" onclick="hmAdminDownloadReport()">📄 Scarica report bug</button></div></div>
 
       <details class="card" style="margin-top:14px" open><summary style="cursor:pointer;font-size:20px;font-weight:900">👥 Calciatori</summary>
         <div class="row" style="margin-top:12px"><button class="btn primary" onclick="openNewPlayerEditor()">➕ Aggiungi calciatore</button><button class="btn" onclick="showView('players')">Apri database completo</button></div>
@@ -7180,7 +7170,7 @@ window.addEventListener("beforeunload", function(e){
 
       <details class="card" style="margin-top:14px"><summary style="cursor:pointer;font-size:20px;font-weight:900">🔨 Asta · emergenza e correzioni</summary><div style="margin-top:12px">${currentAuctionHtml()}</div><div class="row" style="margin-top:12px"><button class="btn" onclick="showView('auction')">Apri asta</button><button class="btn red" onclick="hmAdminAuctionReset()">Reset asta corrente</button><button class="btn yellow" onclick="hmAdminAuctionUndoLast()">Annulla ultima aggiudicazione</button></div><p class="muted">Per correggere crediti dopo un problema usa anche la sezione Società qui sopra. L'annullamento aggiudicazione usa la funzione già esistente dell'asta e ripristina proprietario/current/crediti memorizzati nello storico.</p></details>
 
-      <details class="card" style="margin-top:14px"><summary style="cursor:pointer;font-size:20px;font-weight:900">📦 Sicurezza, cloud e recupero</summary><div class="row" style="margin-top:12px"><button class="btn green" onclick="saveCloudNow(true)">💾 Salva copia locale</button><button class="btn" onclick="loadCloudData()">🔄 Ricarica copia iniziale</button><button class="btn green" onclick="downloadFullBackup()">📦 Scarica backup completo</button><button class="btn yellow" onclick="triggerRestoreBackup()">♻️ Ripristina backup</button></div><p class="muted">Il salvataggio generale rimane quello della SAFE V4. Configurazione Admin e moduli hanno documenti separati: un loro eventuale errore non deve bloccare calciatori, squadre, aste o storico.</p></details>
+      <details class="card" style="margin-top:14px"><summary style="cursor:pointer;font-size:20px;font-weight:900">📦 Sicurezza, cloud e recupero</summary><div class="row" style="margin-top:12px"><button class="btn green" onclick="saveCloudNow(true)">💾 Salva copia locale</button><button class="btn" onclick="document.getElementById('hmlStageReload').click()">🔄 Ricarica copia iniziale</button><button class="btn green" onclick="downloadFullBackup()">📦 Scarica backup completo</button><button class="btn yellow" onclick="triggerRestoreBackup()">♻️ Ripristina backup</button></div><p class="muted">Il salvataggio generale rimane quello della SAFE V4. Configurazione Admin e moduli hanno documenti separati: un loro eventuale errore non deve bloccare calciatori, squadre, aste o storico.</p></details>
 
       <details class="card" style="margin-top:14px" open><summary style="cursor:pointer;font-size:20px;font-weight:900">🧪 Diagnostica e riparazione bug</summary><div class="row" style="margin-top:12px"><button class="btn primary" onclick="hmAdminCheckV5()">Controlla tutto</button><button class="btn yellow" onclick="hmAdminRepairSafeV5()">Riparazione sicura</button><button class="btn" onclick="hmAdminDownloadReport()">Scarica report da mandarmi</button></div><div id="hmAdminDiagV5" style="margin-top:12px"></div><div class="card" style="margin-top:14px"><div class="between"><h3 style="margin:0">🐞 Errori runtime</h3><button class="btn" onclick="window.HM_ADMIN_RUNTIME_ERRORS=[];renderAdminSafe()">Pulisci elenco</button></div><div style="margin-top:10px">${errorsHtml()}</div></div></details>
     `;
@@ -9746,7 +9736,7 @@ let pending=false;const obs=new MutationObserver(()=>{if(!pending){pending=true;
 let hm2Imported=false;let hm2Initial=null;
 async function hm2ImportTest(input){const f=input.files?.[0];if(!f)return;try{const raw=JSON.parse(await f.text());const data=normalizeBackupPayload(raw);if(!applyCloudPayload(data))throw Error('Backup non compatibile');hm2Initial=JSON.stringify(data);hm2Imported=true;saveLocalOnly();showView('dashboard');applyPermissionsToVisibleView();document.getElementById('firebaseStatusBadge').textContent='COPIA LOCALE · '+players.length+' calciatori';}catch(e){alert('Errore importazione: '+e.message);}}
 function hm2LocalSave(){if(!hm2Imported){alert('Importa prima il backup.');return Promise.resolve(false);}downloadFullBackup();return Promise.resolve(true);}
-window.saveCloudNow=saveCloudNow=hm2LocalSave;window.loadCloudData=loadCloudData=async()=>{if(!hm2Initial)return false;if(!confirm('Ripristinare la copia iniziale di prova?'))return false;applyCloudPayload(JSON.parse(hm2Initial));renderCurrentView();return true;};
+window.saveCloudNow=saveCloudNow=()=>window.hmlStageSave?.()??Promise.resolve(false);window.loadCloudData=loadCloudData=async()=>false;
 function hm2TestControls(){const b=document.getElementById('hmFirebaseSaveBtn');if(b){b.textContent='💾 Salva copia online di test';b.onclick=()=>window.hmlStageSave?.();}const status=document.getElementById('firebaseStatusBadge');if(status)status.textContent=hm2Imported?'COLLAUDO · '+players.length+' calciatori':'COLLAUDO · Importa backup';const f=document.getElementById('hm2TestFile');if(f)f.disabled=false;const login=document.getElementById('hmFirebaseLoginBtn');if(login){login.textContent=isAdmin()?'Admin di prova':(currentUser?.username||'Ospite');login.onclick=()=>alert('Usa Permessi di prova per simulare un presidente. L’accesso online resta riservato all’amministratore Google.');}}
 setInterval(hm2TestControls,350);hm2TestControls();
 </script>

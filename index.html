@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https://www.gstatic.com https://apis.google.com; style-src 'unsafe-inline'; img-src data: blob: https:; connect-src https://*.googleapis.com https://*.firebaseio.com https://hm-league-manager.firebaseapp.com https://www.gstatic.com https://apis.google.com https://accounts.google.com; frame-src https://hm-league-manager.firebaseapp.com https://accounts.google.com https://apis.google.com; font-src data:; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https://www.gstatic.com https://apis.google.com https://cdn.sheetjs.com; style-src 'unsafe-inline'; img-src data: blob: https:; connect-src https://*.googleapis.com https://*.firebaseio.com https://hm-league-manager.firebaseapp.com https://www.gstatic.com https://apis.google.com https://accounts.google.com; frame-src https://hm-league-manager.firebaseapp.com https://accounts.google.com https://apis.google.com; font-src data:; form-action 'none'; object-src 'none'; base-uri 'none'">
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 
 <script>/* isolated in-memory storage: no access to live browser data */(()=>{const m=new Map();const st={getItem:k=>m.has(String(k))?m.get(String(k)):null,setItem:(k,v)=>m.set(String(k),String(v)),removeItem:k=>m.delete(String(k)),clear:()=>m.clear(),key:i=>Array.from(m.keys())[i]??null,get length(){return m.size}};Object.defineProperty(window,'hmlStageLocal',{value:st});st.setItem('hm_internal_user_v2',JSON.stringify({username:'Test locale',role:'admin',teams:['*']}));})();</script>
 <meta charset="UTF-8">
@@ -3207,12 +3208,23 @@ function updateStandingFieldComp(compId,teamCode,field,value){
   if(row) row[field]=value;
   saveAll();
 }
-function saveStandingsLocal(compId){
+async function saveStandingsLocal(compId){
   if(!requireAdmin()) return;
+  const show=(message,color)=>{
+    const box=q(`standingImportMsg_${compId}`);
+    if(box) {box.textContent=message;box.style.color=color;box.style.fontWeight="900";}
+  };
   HM_HAS_UNSAVED_CHANGES = true;
   safeSetStorage("hm_competitions_manager_v1", competitionsManager);
-  const box=q(`standingImportMsg_${compId}`);
-  if(box) box.innerHTML='<span style="color:#86efac;font-weight:900">✅ Classifica salvata in locale.</span>';
+  show("Salvataggio classifica online in corso…", "#facc15");
+  try{
+    if(typeof window.hmlStageSave!=="function") throw new Error("Collegamento al server non disponibile.");
+    const saved=await window.hmlStageSave();
+    if(saved!==true) throw new Error("Salvataggio non confermato. Controlla lo stato del server prima di riprovare.");
+    show("✅ Classifica salvata online.", "#86efac");
+  }catch(err){
+    show("❌ "+(err.message||err), "#fca5a5");
+  }
 }
 function normalizeTeamText(v){
   return String(v||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
@@ -3261,9 +3273,9 @@ async function importStandingsExcel(compId,event){
     // di sovrascrivere immediatamente la classifica appena caricata.
     HM_HAS_UNSAVED_CHANGES = true;
     safeSetStorage("hm_competitions_manager_v1",competitionsManager);
-    if(msg) msg.innerHTML=`<span style="color:#86efac;font-weight:900">✅ Importate ${parsed.length} squadre da ${esc(file.name)}. Premi “Salva classifica” per confermare il salvataggio locale.</span>`;
+    if(msg) msg.innerHTML=`<span style="color:#86efac;font-weight:900">✅ Importate ${parsed.length} squadre da ${esc(file.name)}. Premi “Salva classifica” per pubblicarla online.</span>`;
     renderCompetitionManager();
-    setTimeout(()=>{const m=q(`standingImportMsg_${compId}`);if(m)m.innerHTML=`<span style="color:#86efac;font-weight:900">✅ Importate ${parsed.length} squadre da ${esc(file.name)}.</span>`;},0);
+    setTimeout(()=>{const m=q(`standingImportMsg_${compId}`);if(m)m.innerHTML=`<span style="color:#86efac;font-weight:900">✅ Importate ${parsed.length} squadre da ${esc(file.name)}. Premi “Salva classifica” per pubblicarla online.</span>`;},0);
   }catch(err){
     console.error(err); if(msg) msg.innerHTML=`<span style="color:#fca5a5;font-weight:900">❌ ${esc(err.message||err)}</span>`;
   }finally{

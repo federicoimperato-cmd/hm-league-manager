@@ -29,7 +29,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 <script>/* isolated in-memory storage: no access to live browser data */(()=>{const m=new Map();const st={getItem:k=>m.has(String(k))?m.get(String(k)):null,setItem:(k,v)=>m.set(String(k),String(v)),removeItem:k=>m.delete(String(k)),clear:()=>m.clear(),key:i=>Array.from(m.keys())[i]??null,get length(){return m.size}};Object.defineProperty(window,'hmlStageLocal',{value:st});st.setItem('hm_internal_user_v2',JSON.stringify({username:'Ospite',role:'guest',teams:[]}));})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>HM Manager 3.6 · Presidenza · LIVE</title><style>
+<title>HM Manager 3.7 · Presidenza · LIVE</title><style>
 .tile36,.review36,.hall36,.pod36>*{padding:14px;margin:9px 0;border-radius:14px;border:1px solid #304762;background:#12243c;color:#ecf4ff;overflow-wrap:anywhere;line-height:1.55}
 .review36{border-left:4px solid #ffbd65}.review36 button{margin:5px}
 .job36,.vs36,.pod36>div{display:flex;align-items:center;gap:10px}.job36 button{flex:1;text-align:left!important;margin:3px!important}.vs36{justify-content:center;flex-wrap:wrap;font-weight:700}.vs36 strong{font-size:23px;color:#67e7cb}
@@ -122,7 +122,7 @@ button{cursor:pointer}
 #login36 button{cursor:pointer;background:#194464;font-weight:650}#login36 #enter36{background:#68e0bc;color:#0b2835}#login36 h1{font-size:34px;color:white;letter-spacing:-1px;margin:12px 0 25px}#login36 small,#loginMsg{color:#85e7cb}#loginMsg{overflow-wrap:anywhere}
 #pcbar{flex-wrap:wrap;height:auto!important}#pcbar #new36{background:#f7ce77;color:#162037}#pcbar [hidden]{display:none!important}#pcbar button{cursor:pointer}
 </style>
-<section id="loginPanel"><form id="login36"><small>HM LEAGUE &nbsp; / &nbsp; 3.6 LIVE</small><h1>HM Manager</h1><label>Nome utente<input id="name36" autocomplete="username" required></label><label>Password<input id="pass36" type="password" autocomplete="current-password" required></label><button id="enter36" type="submit" disabled>Accedi come presidente</button><button type="button" id="google36" disabled>Admin · Accedi con Google</button><p id="loginMsg" role="status">Connessione…</p><button type="button" hidden id="again36">Esci e riprova</button></form></section>
+<section id="loginPanel"><form id="login36"><small>HM LEAGUE &nbsp; / &nbsp; 3.7 LIVE</small><h1>HM Manager</h1><label>Nome utente<input id="name36" autocomplete="username" required></label><label>Password<input id="pass36" type="password" autocomplete="current-password" required></label><button id="enter36" type="submit" disabled>Accedi come presidente</button><button type="button" id="google36" disabled>Admin · Accedi con Google</button><p id="loginMsg" role="status">Connessione…</p><button type="button" hidden id="again36">Esci e riprova</button></form></section>
 <script>window.hmlStageLocal=(()=>{const m=new Map();return {get length(){return m.size},getItem:k=>m.has(String(k))?m.get(String(k)):null,setItem:(k,v)=>m.set(String(k),String(v)),removeItem:k=>m.delete(String(k)),key:i=>[...m.keys()][i]??null,clear:()=>m.clear()}})();</script><section id="hmlStageBar" style="background:#fff3c9;padding:12px 16px;border-bottom:2px solid #d5a12b;font:14px system-ui;position:relative;z-index:1000"><b>HM MANAGER 3.6 LIVE</b> — Accesso riservato.<div id="hmlStageStatus" role="status">Caricamento collegamento Firebase…</div><button id="hmlStageReload" disabled type="button">Rileggi dati dal server</button><div id="hmlStageGate"><button id="hmlStageLogin" type="button" disabled>Accedi con Google (admin)</button><div style="margin-top:8px"><input id="hmlV24Email" type="text" placeholder="Username" aria-label="Username" autocomplete="username" autocapitalize="none" spellcheck="false"><input id="hmlV24Password" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password"><button id="hmlV24EmailLogin" type="button" disabled>Accedi come presidente</button></div></div><button id="hmlV24Logout" hidden type="button">Esci / cambia account</button></section><style>.app{display:none}</style>
 <div class="app">
   <header class="hero">
@@ -13044,6 +13044,7 @@ firebase/app/dist/esm/index.esm.js:
 #saveAlert::backdrop {
   background: #061421cc;
 }
+.pc37-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px;margin-top:14px}.pc37-club{min-width:0}.pc37-club small{display:block}.pc37-super{color:#d8a5ff!important;font-weight:700}.pc37-important{color:#8dcaff!important;font-weight:600}.pc37-rosa{color:inherit}.pc37-full{width:100%}.pc37-full .pcrow{margin-top:7px}.pc37-full select{margin-left:8px}
 </style><script>const pcRows=[["Malen", 515], ["Martinez L.", 390], ["Thuram", 380], ["Rabiot", 240], ["Varela G.", 230], ["Krstovic", 225], ["Paz N.", 225], ["Pulisic", 215], ["Douvikas", 170], ["McTominay", 170], ["Noslin", 165], ["Calhanoglu", 160], ["Zaccagni", 155], ["Frattesi", 153], ["Isaksen", 145], ["Esposito F.P.", 140], ["Calò", 123], ["Ramos G.", 120], ["Hojlund", 120], ["Dimarco", 115], ["Mora", 110], ["Moreira", 110], ["Soulè", 100], ["Orsolini", 100], ["Ramon", 100], ["Wesley", 95], ["Osmajic", 93], ["Ghedjemis", 90], ["Cissè A.", 90], ["De Bruyne", 85], ["Baturina", 82], ["Woltemade", 80], ["Leao", 75], ["Zaniolo", 75], ["Tavares N.", 75], ["Adams C.", 74], ["Schmid", 70], ["Bremer", 70], ["Mandas", 70], ["Barella", 68], ["Pellegrino M.", 67], ["Taylor K.", 67], ["Modric", 67], ["Svilar", 65], ["De Ketelaere", 64], ["Da Cunha", 63], ["Cristante", 61], ["Mastantuono", 60], ["Elmas", 60], ["Butez", 60], ["Maignan", 60], ["Simeone", 58], ["Berardi", 58], ["Kolo Muani", 57], ["Yildiz", 55], ["Njie", 55], ["Diouf", 55], ["McKennie", 52], ["Konè M.", 50], ["Bobcek", 49], ["Raimondo", 47], ["Zalewski", 45], ["Hermoso", 45], ["Miranda J.", 45], ["Vicario", 45], ["Kvernadze", 44], ["Robinson J.", 43], ["Maldini", 42], ["Gila", 42], ["Lukaku", 41], ["Hainaut", 41], ["Dybala", 40], ["Pavlovic", 40], ["Laurientè", 38], ["Bernardeschi", 38], ["Rrahmani", 38], ["Politano", 37], ["Ekkelenkamp", 36], ["Conceicao", 35], ["Cambiaghi", 35], ["Zielinski", 35], ["Carlos Augusto", 35], ["Molina N.", 35], ["Provstgaard", 33], ["Sucic P.", 32], ["Vlasic", 32], ["Mandragora", 32], ["Couto", 31], ["Jimenez A.", 31], ["Diao", 30], ["Goncalves P.", 30], ["Jashari", 30], ["Ferguson", 30], ["Messias", 30], ["Pessina", 30], ["Ndicka", 30], ["Mancini", 30], ["Martinez Jo.", 30], ["Floriani Mussolini", 29], ["Skorupski", 29], ["Masini", 28], ["Ederson D.S.", 28], ["Pobega", 28], ["Bastoni", 28], ["Lang", 27], ["Castro S.", 27], ["Lulli", 26], ["Mangas", 26], ["Gutierrez", 26], ["Caprile", 26], ["David", 25], ["Alajbegovic", 25], ["Romano", 25], ["Perrone", 25], ["Ellertsson", 25], ["Balerdi", 25], ["Palmisani", 24], ["Esposito Se.", 23], ["Atta", 23], ["Belahyane", 23], ["Adopo", 23], ["Traorè Hj.", 23], ["Valle", 23], ["Milinkovic-Savic V.", 23], ["Meret", 23], ["Davis K.", 22], ["Scamacca", 22], ["Kessiè", 22], ["Ostigard", 22], ["Kalulu", 22], ["Matic", 21], ["Bellanova", 21], ["Elphege", 20], ["Dia", 20], ["Nkunku", 20], ["Karlstrom", 20], ["Adzic", 20], ["Zerbin", 20], ["Thorstvedt", 20], ["Frendrup", 20], ["Coulibaly L.", 20], ["Saelemaekers", 20], ["Fagioli", 20], ["Odgaard", 20], ["Locatelli", 20], ["Belghali", 20], ["Delprato", 20], ["Bisseck", 20], ["Romagnoli", 20], ["Suzuki", 20], ["Carnesecchi", 20], ["Ratkov", 19], ["Vasquez", 19], ["Lontani", 18], ["Adams A.", 18], ["Zhegrova", 18], ["Basic", 18], ["Musah", 18], ["Kaiki", 18], ["Circati", 18], ["Valeri", 18], ["Scalvini", 18], ["Pinamonti", 17], ["Milla", 17], ["Cacciamani", 17], ["Perez K.", 17], ["Rowe", 17], ["Pisilli", 17], ["Douglas Luiz", 17], ["Lobotka", 17], ["El Shaarawy", 17], ["Tiago Gabriel", 17], ["Mota", 16], ["Adorante", 16], ["Ondrejka", 16], ["El Aynaoui", 16], ["Baldanzi", 16], ["Rovella", 16], ["Zambo Anguissa", 16], ["Bracaglia", 16], ["Kouadio", 16], ["De Winter", 16], ["Chalobah T.", 16], ["Djimsiti", 16], ["Konè I.", 15], ["Busio", 15], ["Chukwueze", 15], ["Winks", 15], ["Gonzalez N.", 15], ["Rodriguez Ju.", 15], ["Ahanor", 15], ["Norton-Cuffy", 15], ["Oyono A.", 15], ["Abankwah", 15], ["Birindelli", 15], ["Akanji", 15], ["Santos A.", 14], ["Boga", 14], ["Hutchinson", 14], ["Keita M.", 14], ["Bernabè", 14], ["Moro N.", 14], ["Jones C.", 14], ["Gilmour", 14], ["Kristensen T.", 14], ["Obert", 14], ["Carboni A.", 14], ["Zortea", 14], ["Di Lorenzo", 14], ["Stankovic F.", 14], ["Sportiello", 14], ["Fitz-Jim", 13], ["Liberali", 13], ["Fabbian", 13], ["Sow", 13], ["Ricci S.", 13], ["Zè Pedro", 13], ["Idzes", 13], ["Coco", 13], ["Spence", 13], ["Kamara H.", 13], ["Darmian", 13], ["Juan Jesus", 13], ["Yeboah J.", 12], ["Nzola", 12], ["Kean", 12], ["Braganca", 12], ["Sorensen O.", 12], ["Tourè I.", 12], ["Ndour", 12], ["Fazzini", 12], ["Lovric", 12], ["Koopmeiners", 12], ["Sarr P.", 12], ["Cancellieri", 12], ["Caqueret", 12], ["Fofana Y.", 12], ["Gaetano", 12], ["Mkhitaryan", 12], ["Pasalic", 12], ["Calvani", 12], ["Valdepenas", 12], ["Ghilardi", 12], ["Comuzzo", 12], ["Pedersen", 12], ["Doig", 12], ["Theate", 12], ["Casale", 12], ["Angelino", 12], ["Tomori", 12], ["Pavard", 12], ["Kolasinac", 12], ["Zappacosta", 12], ["Falcone", 12], ["N'Dri", 11], ["Koutsoupias", 11], ["Gorter", 11], ["Rodriguez Je.", 11], ["Mbangula", 11], ["Diawara S.", 11], ["Britschgi", 11], ["Siebert", 11], ["Troilo", 11], ["Solet", 11], ["Kempf", 11], ["Marcandalli", 11], ["Marin R.", 11], ["Doekhi", 11], ["Cambiaso", 11], ["Mazzocchi", 11], ["Vojvoda", 11], ["Celik", 11], ["Gallo", 11], ["Mina", 11], ["Delli Carri", 11], ["Spinazzola", 11], ["Daffara", 11], ["Zeballos", 10], ["Birligea", 10], ["Romero D.", 10], ["Mendy P.", 10], ["Bowie", 10], ["Gimenez", 10], ["Bonny", 10], ["Dallinga", 10], ["Tourè E.", 10], ["Beto", 10], ["Geubbels", 10], ["Colombo", 10], ["Piccoli", 10], ["Sierro", 10], ["Colombo L.", 10], ["Vergara", 10], ["Bakola", 10], ["Dele-Bashiru", 10], ["Akinsanmiro", 10], ["Gineitis", 10], ["Gudmundsson A.", 10], ["Thuram K.", 10], ["Sohm", 10], ["Nicolussi Caviglia", 10], ["Pellegrini Lo.", 10], ["De Roon", 10], ["Favasuli", 10], ["Ziolkowski", 10], ["Joao Mario", 10], ["Veiga D.", 10], ["Rensch", 10], ["Bartesaghi", 10], ["Cittadini", 10], ["Dragusin", 10], ["Ranieri L.", 10], ["Walukiewicz", 10], ["Alaba", 10], ["Bijlow", 10], ["Di Gregorio", 10], ["Vitinha O.", 9], ["Monteiro J.", 9], ["Ngom", 9], ["Piotrowski", 9], ["Dominguez B.", 9], ["Unai Gomez", 9], ["Stankovic A.", 9], ["Maleh", 9], ["Ehizibue", 9], ["Lucumì", 9], ["Olivera", 9], ["Ismajli", 9], ["Monterisi", 9], ["Zappa", 9], ["Diego Carlos", 9], ["Kulenovic", 8], ["Lucca", 8], ["Cutrone", 8], ["Foe Ondoa", 8], ["Cichella", 8], ["Oulai", 8], ["Addai", 8], ["Fadera", 8], ["Casadei", 8], ["Luis Henrique", 8], ["Samardzic", 8], ["Deiola", 8], ["Cuenca A.", 8], ["Bella-Kotchap", 8], ["Athekame", 8], ["Kelly L.", 8], ["Lucchesi", 8], ["Gaspar K.", 8], ["Leite", 8], ["Haps", 8], ["Zanoli", 8], ["Martin", 8], ["Marusic", 8], ["Provedel", 8], ["De Gea", 8], ["Giovane", 7], ["Kuhn", 7], ["Neres", 7], ["Mutandwa", 7], ["Borrelli", 7], ["Raspadori", 7], ["Zapata D.", 7], ["Morata", 7], ["Chakvetadze", 7], ["Miller L.", 7], ["Prati", 7], ["Folorunsho", 7], ["El Azzouzi O.", 7], ["Oristanio", 7], ["Miretti", 7], ["Ilic", 7], ["Brescianini", 7], ["Gagliardini", 7], ["Cataldi", 7], ["Sutalo J.", 7], ["Halhal", 7], ["Koulierakis", 7], ["Helland", 7], ["Otoa", 7], ["Goglichidze", 7], ["Beukema", 7], ["Gatti", 7], ["Pongracic", 7], ["Parisi", 7], ["Estupinan", 7], ["Correia T.", 7], ["Pedraza", 7], ["Gabbia", 7], ["Kabasele", 7], ["Caleta-Car", 7], ["Stones", 7], ["Perri", 7], ["Thiam", 7], ["Muric", 7], ["Gnonto", 6], ["Fatah", 6], ["Massolin", 6], ["Grillitsch", 6], ["Meichtry", 6], ["Gandelman", 6], ["Ordonez C.", 6], ["Fini ", 6], ["Helgason", 6], ["Loftus-Cheek", 6], ["Tchato", 6], ["Viery", 6], ["Smolcic I.", 6], ["Palma", 6], ["Moreno M.", 6], ["Hien", 6], ["Rodriguez R.", 6], ["Stulic", 5], ["Ekhator", 5], ["Dovbyk", 5], ["Pellegri", 5], ["Petagna", 5], ["Wiafe", 5], ["Amondarain", 5], ["Felici", 5], ["Pierotti", 5], ["Zarraga", 5], ["Almqvist", 5], ["Sulemana I.", 5], ["Berisha M.", 5], ["Volpato", 5], ["Grandu", 5], ["Cinquegrano", 5], ["Mitaj", 5], ["Alhassane", 5], ["Obrador", 5], ["Bernasconi", 5], ["Heggem", 5], ["Ndiaye", 5], ["Odenthal", 5], ["Vitik", 5], ["Van Der Brempt", 5], ["Ebosse", 5], ["Dodò", 5], ["Patterson", 5], ["Badiashile", 5], ["Terzic", 5], ["Buongiorno", 5], ["Sabelli", 5], ["Okoye", 5], ["Perin", 5], ["Enem", 4], ["Rrahmani Al.", 4], ["Buksa", 4], ["Ngonge", 4], ["Anjorin", 4], ["Ilkhan", 4], ["Colpani", 4], ["Sugawara", 4], ["Aurelio", 4], ["Akpoguma", 4], ["Comert", 4], ["Arizala", 4], ["Ndaba", 4], ["Fortini", 4], ["Marianucci", 4], ["Kossounou", 4], ["Biraghi", 4], ["Esteban", 3], ["Kevin Carlos", 3], ["Frigan", 3], ["Bayo V.", 3], ["Vaz", 3], ["Sulemana K.", 3], ["Camara A.", 3], ["Amorim", 3], ["Bjarkason", 3], ["Leysen F.", 3], ["Kofler", 3], ["Mlacic", 3], ["Carboni F.", 3], ["Cabal", 3], ["Terracciano F.", 3], ["Valenti", 3], ["Lazzari", 3], ["Gollini", 3], ["Camarda", 2], ["Fernandez T.", 2], ["Jovanovic", 2], ["Lipani", 2], ["Oyono J.", 2], ["Candè", 2], ["Schingtienne", 2], ["Sagrado", 2], ["Kambwala", 2], ["Vogliacco", 2], ["Matturro", 2], ["Missori", 2], ["Bertola", 2], ["Holm", 2], ["Pellegrini Lu.", 2], ["Vinciati", 1], ["Robinho Junior", 1], ["De Martis", 1], ["Lauberbach", 1], ["Havel", 1], ["Lisman", 1], ["Albarracin", 1], ["Trepy", 1], ["Gueye", 1], ["Skjellerup", 1], ["Moro L.", 1], ["Azon", 1], ["Milik", 1], ["Libra", 1], ["Mout", 1], ["Comotto", 1], ["Laerke", 1], ["Diallo O.", 1], ["Dagasso", 1], ["El Azzouzi A.", 1], ["Lahdo", 1], ["Przyborek", 1], ["Fofana Sa.", 1], ["Cremaschi", 1], ["Aboukhlal", 1], ["Liteta", 1], ["Iannoni", 1], ["Venturino", 1], ["Hasa", 1], ["Forson O.", 1], ["Kaba", 1], ["Gelli F.", 1], ["Boloca", 1], ["Ciurria", 1], ["Kone B.", 1], ["Ciervo", 1], ["Duncan", 1], ["Obric", 1], ["Drobnic", 1], ["Maye", 1], ["Omar Fayed", 1], ["Franjic", 1], ["Bakoune", 1], ["Corrado", 1], ["Gelli J.", 1], ["Gomes", 1], ["Puczka", 1], ["Macchioni", 1], ["Raterink", 1], ["Perez M.", 1], ["Pieragnolo", 1], ["Idrissi R.", 1], ["Jean", 1], ["Dembelè A.", 1], ["Sverko", 1], ["Drameh", 1], ["Amey", 1], ["Antov", 1], ["De Silvestri", 1], ["Goldaniga", 1], ["Patric", 1], ["Rugani", 1], ["Sonzogni", 1], ["Pompei", 1], ["Mrozek", 1], ["Grabara", 1], ["Pisseri", 1], ["Penev", 1], ["Vismara", 1], ["Renzetti", 1], ["Happonen", 1], ["Pozzi", 1], ["Strajnar", 1], ["Lolic", 1], ["Desplanches", 1], ["Mascardi", 1], ["Siviero", 1], ["Motta", 1], ["Tornqvist", 1], ["Pessina Mas.", 1], ["De Marzi", 1], ["Torriani", 1], ["Pizzignacco", 1], ["Grandi", 1], ["Corvi", 1], ["Sherri", 1], ["Stolz", 1], ["Samooja", 1], ["Christensen O.", 1], ["Sanchez Ro.", 1], ["Vasquez D.", 1], ["Piana", 1], ["Paleari", 1], ["Montipò", 1], ["Ciocci", 1], ["Turati", 1], ["Russo A.", 1], ["Bleve", 1], ["Ghidotti", 1], ["Contini", 1], ["Terracciano", 1], ["Vigorito", 1], ["Fruchtl", 1], ["Rossi F.", 1], ["Satalino", 1], ["Pinsoglio", 1], ["Di Gennaro", 1], ["Padelli", 1], ["Neto", 1], ["Sommariva", 1], ["Lezzerini", 1], ["Radunovic", 1]];
 (() => {
   "use strict";
@@ -13172,24 +13173,28 @@ firebase/app/dist/esm/index.esm.js:
       S?.manual?.[p.id]?.name === p.name
         ? S.manual[p.id].f
         : S?.fvm[norm(p.name)],
-    band = (f) =>
-      f == null
-        ? "Da verificare"
-        : f >= 200
-          ? "Superstar"
-          : f >= 100
-            ? "Top Player"
-            : f >= 50
-              ? "Giocatore chiave"
-              : "Rosa";
+    group37 = p => {
+      const r=String(p?.role||'').toUpperCase().split(/[;,/\s]+/);
+      if(r.includes('POR'))return 'P';
+      if(r.some(x=>['B','DC','DS','DD'].includes(x)))return 'D';
+      if(r.some(x=>['M','C','E','W','T'].includes(x)))return 'C';
+      if(r.some(x=>['A','PC'].includes(x)))return 'A';
+      return null;
+    },
+    thresholds37 = {P:[10,20,45],D:[15,30,60],C:[25,60,130],A:[25,60,150]},
+    level37 = (p,f=val(p)) => {
+      const t=thresholds37[group37(p)];
+      return !t||f==null||!Number.isFinite(+f)||+f<0 ? -1 : t.filter(n=>+f>=n).length;
+    },
+    band = (p,f=val(p)) => ['Di rosa','Importante','Top Player','Superstar'][level37(p,f)] || 'Da verificare';
   window.pcBadge = (p) => {
     let f = val(p),
       y = S?.tenure[p.id]?.years || 0;
     return (
       '<span class="pcbadge ' +
-      (f >= 100 ? "pcgold" : "") +
+      (["pc37-rosa","pc37-important","pcgold","pc37-super"][level37(p)] || "") +
       '">' +
-      band(f) +
+      band(p,f) +
       " · FVM " +
       (f ?? "—") +
       (y >= 3
@@ -13339,13 +13344,7 @@ if(coin>0)S.wallet36[c]=(S.wallet36[c]||0)+coin;else     team(c).hmcoin = Number
           let n =
             (S.tenure[p.id]?.years || 0) >= 5
               ? 5
-              : val(p) >= 200
-                ? 4
-                : val(p) >= 100
-                  ? 3
-                  : val(p) >= 50
-                    ? 2
-                    : 1;
+              : Math.max(1,level37(p)+1);
           if (club(a.owner))
             effect(a.owner, "Cessione di " + p.name, 0, [-n, -1, 1], 0);
           if (club(p.owner))
@@ -14552,7 +14551,7 @@ if(!replaying)emit36('renew',c,{ids:[...ids],coin:coins});    ps.forEach((p,i)=>
       return;
     p.name = actual;
     if (S.manual) delete S.manual[p.id];
-    message = actual + " · " + band(v) + " · FVM " + v;
+    message = actual + " · " + band(p,v) + " · FVM " + v;
     save();
     render();
     receipt(message, null, C);
@@ -15112,6 +15111,24 @@ if(!replaying)emit36('renew',c,{ids:[...ids],coin:coins});    ps.forEach((p,i)=>
       )
     );
   }
+  let panoramaSort37='status';
+  function panorama37(){
+    const rows=clubs.map(c=>{
+      const t=club(c), counts=[0,0,0,0], reserve=[0,0,0,0];
+      for(const p of players){const l=level37(p);if(l<0)continue;if(p.current===c)counts[l]++;else if(p.current===PAIRED[c])reserve[l]++;}
+      return {c,t,counts,reserve};
+    });
+    const sorters={status:(a,b)=>a.t.tier-b.t.tier||Number(b.t.score)-Number(a.t.score),fans:(a,b)=>b.t.v[0]-a.t.v[0],rep:(a,b)=>b.t.v[1]-a.t.v[1],stable:(a,b)=>b.t.v[2]-a.t.v[2],pressure:(a,b)=>b.t.v[3]-a.t.v[3],seats:(a,b)=>b.t.seats-a.t.seats,stars:(a,b)=>b.counts[3]-a.counts[3],top:(a,b)=>b.counts[2]-a.counts[2],important:(a,b)=>b.counts[1]-a.counts[1]};
+    rows.sort((a,b)=>sorters[panoramaSort37](a,b)||name(a.c).localeCompare(name(b.c),'it'));
+    const opts={status:'Status',fans:'Tifoseria',rep:'Reputazione',stable:'Stabilità',pressure:'Pressione',seats:'Capienza',stars:'Superstar',top:'Top Player',important:'Importanti'};
+    const countsHtml=a=>'<span class="pc37-super">'+a[3]+' Superstar</span> · <span class="pcgold">'+a[2]+' Top Player</span> · <span class="pc37-important">'+a[1]+' Importanti</span> · '+a[0]+' Di rosa';
+    return card('Panorama HML','Indicatori pubblici delle otto società principali. Le squadre B condividono la società di riferimento; le rose sono conteggiate separatamente. Dati consolidati dall’Admin.',
+      '<label>Ordina per <select id="panoramaSort37">'+Object.entries(opts).map(([k,v])=>'<option value="'+k+'" '+(k===panoramaSort37?'selected':'')+'>'+v+'</option>').join('')+'</select></label><div class="pc37-grid">'+rows.map(({c,t,counts,reserve})=>{
+        const sponsorName=t.deal!=null?sponsor(c,t.deal):t.publicSponsor37;
+        return '<article class="pc37-club"><div class="pcrow">'+logo(c,44)+'<div><b>'+E(name(c))+'</b><small>'+E(tiers[t.tier])+' · '+E(t.score)+'/100</small></div></div>'+t.v.map((v,i)=>'<div class="pcrow">'+labels[i]+'<b>'+v+'</b></div><div class="pcmeter"><i style="width:'+clamp(v)+'%;background:'+(i===3?'#ffc36a':'#55dbbc')+'"></i></div>').join('')+'<p><b>Sponsor:</b> '+E(sponsorName===undefined?'In attesa di sincronizzazione':sponsorName||'Da scegliere')+'</p><p><b>Stadio:</b> '+E(orgData[c]?.stadium||'Stadio')+' · '+num(t.seats)+' posti</p><p><b>'+(t.protest?'🚨 Contestazione in corso':'Nessuna contestazione')+'</b></p><p><b>Prima squadra</b><br>'+countsHtml(counts)+'</p><p><b>'+E(name(PAIRED[c]))+' (squadra B)</b><br>'+countsHtml(reserve)+'</p></article>';
+      }).join('')+'</div>');
+  }
+  root.addEventListener('change',e=>{if(e.target.id==='panoramaSort37'){panoramaSort37=e.target.value;render();}});
   function render() {
     leave();
     let c = C,
@@ -15159,6 +15176,7 @@ if(!replaying)emit36('renew',c,{ids:[...ids],coin:coins});    ps.forEach((p,i)=>
         "oggi",
         "investimenti",
         "status",
+        "panorama",
         "registro",
         ...(isAdmin() ? ["regia"] : []),
       ]
@@ -15169,6 +15187,7 @@ if(!replaying)emit36('renew',c,{ids:[...ids],coin:coins});    ps.forEach((p,i)=>
     let left =
       tab === "regia" && isAdmin()
         ? admin()
+        : tab === "panorama" ? panorama37()
         : tab === "status"
           ? card(
               "Status delle società",
@@ -15277,10 +15296,10 @@ if(!replaying)emit36('renew',c,{ids:[...ids],coin:coins});    ps.forEach((p,i)=>
       "</small></div>".replace("undefined", "") +
       head +
       (message ? '<p class="pcmsg">' + E(message) + "</p>" : "") +
-      '<div class="pcgrid"><div>' +
+      (tab==='panorama'?'<div class="pc37-full">':'<div class="pcgrid">')+'<div>' +
       left +
       "</div><div>" +
-      right +
+      (tab==='panorama'?'':right) +
       "</div></div>";
     switchCup();
     selectDate();
@@ -15704,7 +15723,7 @@ if(!replaying)Live.store();
           throw Error("Scegli un nome e inserisci un FVM da 0 a 1000.");
         S.manual ??= {};
         S.manual[p.id] = { name: p.name, f };
-        message = p.name + " · " + band(f) + " · FVM " + f;
+        message = p.name + " · " + band(p,f) + " · FVM " + f;
       }
       if (k === "export") {S.backup36=key36(S.day)+S.phase;save();render();
         downloadTrial();
@@ -16055,7 +16074,7 @@ async function load(){
      S.journal=S.journal.filter(x=>x.c===c);
      S.rejected36=[];S.watch=(S.watch||[]).filter(([k])=>k.startsWith(c+'|'));
      S.wallet36={[c]:S.wallet36[c]||0};S.drafts={};S.fantasy36={};S.archive36={};S.confirm36={};
-     for(const [k,t] of Object.entries(S.clubs))if(k!==c){t.done={};delete t.deal}
+     for(const [k,t] of Object.entries(S.clubs))if(k!==c){t.done={};t.publicSponsor37=t.deal==null?'':sponsor(k,t.deal);delete t.deal}
      for(const u of S.cups)if(u.c!==c&&!u.paid){delete u.gate;delete u.price;delete u.fanDelta}
    }
    return {S,credits}
@@ -16219,7 +16238,7 @@ let role = new EventTarget(),
       bar = document.createElement("div");
     bar.id = "pcbar";
     bar.innerHTML =
-'<b>HM 3.6 LIVE · '+E(who36.username)+'</b><span id="pcsave">' +
+'<b>HM 3.7 LIVE · '+E(who36.username)+'</b><span id="pcsave">' +
 "Connesso" +
       "</span>" +
       btn("back", "Presidenza");
@@ -16357,7 +16376,9 @@ if(!Live.admin()){if(!savedFormations[c])return false;emit36('formation',c,saved
     ready = true;
 const incoming=Live.commands().some(([,list])=>list.length);
  if(incoming)await flush36();
- Live.start();if(!sync()&&(incoming||Live.isNew()))save();
+ const refresh37=Live.admin()&&S.schema37!==1;
+ if(refresh37)S.schema37=1;
+ Live.start();if(!sync()&&(incoming||Live.isNew()||refresh37))save();
  $('loginPanel').hidden=true;
  window.hml22WaitForSave=async()=>{await Live.idle();return !failed};
  window.hmlV24Logout=Live.logout;
